@@ -158,25 +158,25 @@
 <body>
   <main class="container">
     <header>
-      <span class="badge">100% Offline &amp; Private</span>
+      <span class="badge">Private &amp; Minimal Permissions</span>
       <h1>Privacy Policy for Talking Clock</h1>
       <p class="meta">
-        Package ID: <code>com.onlysf.talkingclock</code> &middot; Effective Date: December 8, 2026
+        Package ID: <code>com.onlysf.talkingclock</code> &middot; Effective Date: December 9, 2026
       </p>
     </header>
 
     <div class="summary-box">
       <strong>Privacy at a Glance</strong>
-      Talking Clock collects zero personal data, shows zero ads, uses no third-party analytics or tracking SDKs, and does not request internet access.
+      Talking Clock stores all clock and alarm settings locally on your device. It displays banner ads via Google AdMob, which may collect device and advertising identifiers.
     </div>
 
     <section>
       <h2>1. Information We Collect</h2>
       <p>
-        We do <strong>not</strong> collect, store, transmit, sell, or share any personal information, device identifiers, location data, audio recordings, crash logs, or usage analytics.
+        Talking Clock itself does <strong>not</strong> collect, store, or transmit your personal information, audio recordings, contacts, or location.
       </p>
       <p>
-        Talking Clock does not declare the <code>INTERNET</code> permission in its Android manifest and cannot send data over the network.
+        <strong>Third-Party Advertising (Google AdMob):</strong> Talking Clock uses Google AdMob to display banner ads. AdMob may automatically collect and process device identifiers (such as the Android Advertising ID), IP address, and ad interaction data to serve and measure ads. Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
       </p>
     </section>
 
@@ -207,6 +207,9 @@
         </li>
         <li>
           <code>RECEIVE_BOOT_COMPLETED</code>: Used solely to reschedule your saved chimes and enabled alarms after your phone restarts.
+        </li>
+        <li>
+          <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: Used by Google AdMob to load and display banner ads.
         </li>
         <li>
           <code>WAKE_LOCK</code>: Held briefly while speaking an announcement or ringing an alarm so the CPU does not sleep before speech completes.
@@ -245,7 +248,7 @@
       <h2>7. Contact Support</h2>
       <p>
         If you have any questions about this Privacy Policy or the Talking Clock app, please contact us at:
-        <a href="mailto:support@example.com">sfapps.help@gmail.com</a>
+        <a href="mailto:sfapps.help@gmail.com">sfapps.help@gmail.com</a>
       </p>
     </section>
 
