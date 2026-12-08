@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Privacy Policy for Talking Clock (com.onlysf.talkingclock) — an offline Android talking clock and simple alarm app with zero data collection." />
+  <title>Privacy Policy — Talking Clock</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --surface-alt: #eef3fb;
+      --text: #181c23;
+      --text-muted: #546072;
+      --accent: #1e5aa8;
+      --accent-soft: #d6e3ff;
+      --border: #dce3ee;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11141b;
+        --surface: #181d27;
+        --surface-alt: #202736;
+        --text: #eef2f8;
+        --text-muted: #aeb8c9;
+        --accent: #90b8ff;
+        --accent-soft: #16325c;
+        --border: #2a3344;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    header {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      line-height: 1.25;
+    }
+
+    .meta {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .summary-box {
+      background-color: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .summary-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    section {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background-color: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">100% Offline &amp; Private</span>
+      <h1>Privacy Policy for Talking Clock</h1>
+      <p class="meta">
+        Package ID: <code>com.onlysf.talkingclock</code> &middot; Effective Date: December 8, 2026
+      </p>
+    </header>
+
+    <div class="summary-box">
+      <strong>Privacy at a Glance</strong>
+      Talking Clock collects zero personal data, shows zero ads, uses no third-party analytics or tracking SDKs, and does not request internet access.
+    </div>
+
+    <section>
+      <h2>1. Information We Collect</h2>
+      <p>
+        We do <strong>not</strong> collect, store, transmit, sell, or share any personal information, device identifiers, location data, audio recordings, crash logs, or usage analytics.
+      </p>
+      <p>
+        Talking Clock does not declare the <code>INTERNET</code> permission in its Android manifest and cannot send data over the network.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Local On-Device Storage</h2>
+      <p>
+        Your app settings—such as your chosen voice language, 12-hour or 24-hour preference, automatic chime interval, Quiet Hours schedule, speech rate and pitch, and simple alarms—are stored exclusively on your device using Android Jetpack DataStore.
+      </p>
+      <p>
+        If Android device backup is enabled in your system settings, Android may include these local preferences in your personal encrypted Google Backup under your own Google account. We have no access to those backups. Clearing app data or uninstalling the app removes all local preferences.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Android Permissions We Use</h2>
+      <p>
+        Talking Clock requests only the minimum system permissions required to speak the time reliably and run simple alarms:
+      </p>
+      <ul>
+        <li>
+          <code>SCHEDULE_EXACT_ALARM</code> (Android 12+): Optional permission used to trigger automatic chimes and alarms at the exact scheduled minute. If you choose not to grant it, the app continues working using Android's approximate alarm fallback.
+        </li>
+        <li>
+          <code>POST_NOTIFICATIONS</code> (Android 13+): Used to display active alarm alerts with a one-tap Dismiss action and a brief, silent indicator while speaking time announcements in the background.
+        </li>
+        <li>
+          <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: Used briefly when speaking the time from the Home Screen Widget, playing scheduled chimes, or ringing an alarm so Android does not interrupt audio mid-sentence.
+        </li>
+        <li>
+          <code>RECEIVE_BOOT_COMPLETED</code>: Used solely to reschedule your saved chimes and enabled alarms after your phone restarts.
+        </li>
+        <li>
+          <code>WAKE_LOCK</code>: Held briefly while speaking an announcement or ringing an alarm so the CPU does not sleep before speech completes.
+        </li>
+      </ul>
+      <p style="margin-top: 12px;">
+        <strong>No Call State, Microphone, or Contacts Access:</strong> Talking Clock checks Android's local <code>AudioManager</code> audio mode to stay silent during active phone calls without requesting <code>READ_PHONE_STATE</code>. It never accesses your microphone, contacts, camera, files, or location.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. System Text-to-Speech &amp; External Actions</h2>
+      <p>
+        Spoken time announcements are generated on-device using your device's installed Android Text-to-Speech (TTS) engine (via the <code>android.intent.action.TTS_SERVICE</code> query). Talking Clock prioritizes local offline voices whenever installed.
+      </p>
+      <p>
+        If a language voice pack is missing and you tap <em>Install Voice Data</em>, or if you open the Privacy Policy or Contact Support links from the app's Settings screen, Android opens your system TTS installer, web browser, or email app. Those external system apps operate under their own respective privacy policies.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Children's Privacy</h2>
+      <p>
+        Because Talking Clock does not collect any personal information from anyone, it complies with children's privacy standards by design and never knowingly collects data from children under 13 (or the applicable age in your jurisdiction).
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Changes to This Policy</h2>
+      <p>
+        If Talking Clock's functionality or permissions ever change in a future release, this Privacy Policy will be updated on this page with a revised effective date prior to publishing the update.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Contact Support</h2>
+      <p>
+        If you have any questions about this Privacy Policy or the Talking Clock app, please contact us at:
+        <a href="mailto:support@example.com">support@example.com</a>
+      </p>
+    </section>
+
+    <footer>
+      Talking Clock (<code>com.onlysf.talkingclock</code>) &middot; Offline Voice Clock &amp; Simple Alarm
+    </footer>
+  </main>
+</body>
+</html>
