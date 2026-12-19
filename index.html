@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Privacy Policy for Talking Clock (com.onlysf.talkingclock) — an offline Android talking clock and simple alarm app with zero data collection." />
+  <meta name="description" content="Privacy Policy for Talking Clock (com.onlysf.talkingclock) — an Android talking clock and simple alarm app with local on-device preferences and banner ads via Google AdMob." />
   <title>Privacy Policy — Talking Clock</title>
   <style>
     :root {
@@ -161,29 +161,32 @@
       <span class="badge">Private &amp; Minimal Permissions</span>
       <h1>Privacy Policy for Talking Clock</h1>
       <p class="meta">
-        Package ID: <code>com.onlysf.talkingclock</code> &middot; Effective Date: December 9, 2026
+        Package ID: <code>com.onlysf.talkingclock</code> &middot; Effective Date: December 19, 2026
       </p>
     </header>
 
     <div class="summary-box">
       <strong>Privacy at a Glance</strong>
-      Talking Clock stores all clock and alarm settings locally on your device. It displays banner ads via Google AdMob, which may collect device and advertising identifiers.
+      Talking Clock stores all clock and alarm settings locally on your device. It displays banner ads via Google AdMob, which may collect device identifiers, advertising IDs, IP-based approximate location, and ad interaction data.
     </div>
 
     <section>
       <h2>1. Information We Collect</h2>
       <p>
-        Talking Clock itself does <strong>not</strong> collect, store, or transmit your personal information, audio recordings, contacts, or location.
+        Talking Clock itself does <strong>not</strong> collect, store, sell, or transmit your personal information, audio recordings, contacts, camera data, or precise location.
       </p>
       <p>
-        <strong>Third-Party Advertising (Google AdMob):</strong> Talking Clock uses Google AdMob to display banner ads. AdMob may automatically collect and process device identifiers (such as the Android Advertising ID), IP address, and ad interaction data to serve and measure ads. Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
+        <strong>Third-Party Advertising (Google AdMob):</strong> Talking Clock integrates the Google Mobile Ads SDK (AdMob) to display non-intrusive banner ads. AdMob may automatically collect and transmit (encrypted over HTTPS) device identifiers such as the Android Advertising ID, IP address (for approximate location), ad interaction events, and SDK diagnostic/performance data to serve and measure ads. Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
       </p>
     </section>
 
     <section>
-      <h2>2. Local On-Device Storage</h2>
+      <h2>2. Local On-Device Storage &amp; Caching</h2>
       <p>
-        Your app settings—such as your chosen voice language, 12-hour or 24-hour preference, automatic chime interval, Quiet Hours schedule, speech rate and pitch, and simple alarms—are stored exclusively on your device using Android Jetpack DataStore.
+        Your app settings—such as your chosen voice language, 12-hour or 24-hour preference, automatic or custom chime interval, Quiet Hours schedule, speech rate and pitch, simple alarms, and local permission prompt dismissal state—are stored exclusively on your device using Android Jetpack DataStore.
+      </p>
+      <p>
+        To play scheduled time announcements smoothly, Talking Clock also temporarily caches pre-synthesized audio inside your device's private internal app cache (<code>cacheDir</code>). This temporary cache never leaves your device and is removed when automatic chimes are disabled or when you clear app cache/data.
       </p>
       <p>
         If Android device backup is enabled in your system settings, Android may include these local preferences in your personal encrypted Google Backup under your own Google account. We have no access to those backups. Clearing app data or uninstalling the app removes all local preferences.
@@ -191,16 +194,19 @@
     </section>
 
     <section>
-      <h2>3. Android Permissions We Use</h2>
+      <h2>3. Android Permissions &amp; Sensors We Use</h2>
       <p>
-        Talking Clock requests only the minimum system permissions required to speak the time reliably and run simple alarms:
+        Talking Clock requests only the minimum system permissions required to speak the time reliably, run alarms over the lock screen, and display banner ads:
       </p>
       <ul>
         <li>
           <code>SCHEDULE_EXACT_ALARM</code> (Android 12+): Optional permission used to trigger automatic chimes and alarms at the exact scheduled minute. If you choose not to grant it, the app continues working using Android's approximate alarm fallback.
         </li>
         <li>
-          <code>POST_NOTIFICATIONS</code> (Android 13+): Used to display active alarm alerts with a one-tap Dismiss action and a brief, silent indicator while speaking time announcements in the background.
+          <code>POST_NOTIFICATIONS</code> (Android 13+): Used to display active alarm alerts with a Dismiss action and a brief, silent indicator while speaking time announcements in the background.
+        </li>
+        <li>
+          <code>USE_FULL_SCREEN_INTENT</code> (Android 14+): Used solely when a scheduled alarm rings while your device is locked or the screen is off so the display wakes and shows the full-screen Dismiss Alarm screen (supporting tap, bottom-to-top swipe, or shake to dismiss).
         </li>
         <li>
           <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>: Used briefly when speaking the time from the Home Screen Widget, playing scheduled chimes, or ringing an alarm so Android does not interrupt audio mid-sentence.
@@ -209,14 +215,17 @@
           <code>RECEIVE_BOOT_COMPLETED</code>: Used solely to reschedule your saved chimes and enabled alarms after your phone restarts.
         </li>
         <li>
-          <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: Used by Google AdMob to load and display banner ads.
+          <code>WAKE_LOCK</code>: Held briefly while speaking an announcement, waking the screen, or ringing an alarm so playback and screen wake complete reliably.
         </li>
         <li>
-          <code>WAKE_LOCK</code>: Held briefly while speaking an announcement or ringing an alarm so the CPU does not sleep before speech completes.
+          <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>com.google.android.gms.permission.AD_ID</code>, and Android AdServices permissions (<code>ACCESS_ADSERVICES_AD_ID</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code>, <code>ACCESS_ADSERVICES_TOPICS</code>): Declared or merged by Google AdMob to load, display, and measure banner ads.
         </li>
       </ul>
       <p style="margin-top: 12px;">
-        <strong>No Call State, Microphone, or Contacts Access:</strong> Talking Clock checks Android's local <code>AudioManager</code> audio mode to stay silent during active phone calls without requesting <code>READ_PHONE_STATE</code>. It never accesses your microphone, contacts, camera, files, or location.
+        <strong>On-Device Shake Sensor:</strong> While an alarm is actively ringing, Talking Clock temporarily reads your device's hardware accelerometer solely in memory to detect shake-to-dismiss gestures. Sensor monitoring stops immediately once the alarm is dismissed and sensor readings are never logged, stored, or transmitted.
+      </p>
+      <p>
+        <strong>No Call State, Microphone, Contacts, or Location Access:</strong> Talking Clock checks Android's local <code>AudioManager</code> audio mode to stay silent during active phone calls without requesting <code>READ_PHONE_STATE</code>. Permission status checks for lock-screen/full-screen alarm display are performed locally on-device. Talking Clock never accesses your microphone, contacts, camera, personal files, or GPS location.
       </p>
     </section>
 
@@ -233,7 +242,7 @@
     <section>
       <h2>5. Children's Privacy</h2>
       <p>
-        Because Talking Clock does not collect any personal information from anyone, it complies with children's privacy standards by design and never knowingly collects data from children under 13 (or the applicable age in your jurisdiction).
+        Talking Clock is intended for a general audience (ages 13 and older). Talking Clock itself does not collect personal information from anyone and does not knowingly collect personal data from children under 13 (or the applicable minimum age in your jurisdiction). Third-party banner ads are served by Google AdMob; users can manage or opt out of personalized ads in their Android device Google Ads settings.
       </p>
     </section>
 
@@ -253,7 +262,7 @@
     </section>
 
     <footer>
-      Talking Clock (<code>com.onlysf.talkingclock</code>) &middot; Offline Voice Clock &amp; Simple Alarm
+      Talking Clock (<code>com.onlysf.talkingclock</code>) &middot; Voice Clock &amp; Simple Alarm
     </footer>
   </main>
 </body>
